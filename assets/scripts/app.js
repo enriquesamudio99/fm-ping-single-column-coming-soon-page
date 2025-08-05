@@ -16,24 +16,30 @@ const handleSubmit = (e) => {
   const email = formInput.value;
 
   if (email === "") {
-    formInput.classList.add("form__input--error");
-    formErrorMessage.style.display = "block";
-    formErrorMessage.textContent = "Email required";
+    showError(formInput, "Email required");
     return;
   }
 
   if (!validateEmail(email)) {
-    formInput.classList.add("form__input--error");
-    formErrorMessage.style.display = "block";
-    formErrorMessage.textContent = "Please provide a valid email address";
+    showError(formInput, "Please provide a valid email address");
     return;
   }
 
-  formInput.classList.remove("form__input--error");
-  formErrorMessage.style.display = "none";
-  formErrorMessage.textContent = "";
+  clearError(formInput);
 
   form.reset();
+}
+
+const showError = (input, message) => {
+  input.classList.add("form__input--error");
+  formErrorMessage.style.display = "block";
+  formErrorMessage.textContent = message;
+}
+
+const clearError = (input) => {
+  input.classList.remove("form__input--error");
+  formErrorMessage.style.display = "none";
+  formErrorMessage.textContent = "";
 }
 
 const validateEmail = (email) => {
